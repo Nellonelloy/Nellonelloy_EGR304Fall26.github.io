@@ -673,9 +673,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#schematic_1" class="md-nav__link">
+  <a href="#final-schematic" class="md-nav__link">
     <span class="md-ellipsis">
-      Schematic
+      Final Schematic
     </span>
   </a>
   
@@ -884,9 +884,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#schematic_1" class="md-nav__link">
+  <a href="#final-schematic" class="md-nav__link">
     <span class="md-ellipsis">
-      Schematic
+      Final Schematic
     </span>
   </a>
   
@@ -926,26 +926,34 @@
 
 <h1 id="schematic">Schematic</h1>
 <h2 id="overview">Overview</h2>
-<p>This schematic illustrates the electrical design of my
+<p>This schematic illustrates the final electrical design of my
 pressure-sensing subsystem for the EGR 304 environmental
 monitoring project.</p>
-<p>The circuit incorporates a PIC18F57Q43 microcontroller,
-an XGZP6887A pressure sensor, an MCP6004 operational
-amplifier, and a 5V voltage regulator.</p>
-<p>Additional components include a low-pass RC filter
-for signal conditioning, a fuse for overcurrent
-protection, and an 8-pin ribbon cable connector
-for communication between subsystems.</p>
-<p>The pressure sensor produces an analog voltage
-corresponding to the measured pressure. The signal
-is conditioned before being processed by the
-PIC18F57Q43 microcontroller.</p>
-<h2 id="schematic_1">Schematic</h2>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://github.com/user-attachments/assets/0497d139-c314-4e0d-a9e7-9b561a600dd1" data-desc-position="bottom"><img width="2445" height="1680" alt="image" src="https://github.com/user-attachments/assets/0497d139-c314-4e0d-a9e7-9b561a600dd1"></a></p>
-<p><strong>Figure 1:</strong> Electrical schematic of the pressure-sensing
+<p>The circuit incorporates a PIC18F57Q43 Curiosity Nano,
+a CFSensor XGZP6878A15115KPA pressure sensor, an MCP6004
+operational amplifier, and an L7805ABV-DG 5V voltage regulator.</p>
+<p>The subsystem receives 9V DC through a barrel jack.
+A 750 mA fuse provides overcurrent protection, while
+the voltage regulator supplies regulated 5V power.</p>
+<p>The pressure sensor produces an analog voltage corresponding
+to the measured atmospheric pressure. The MCP6004 operational
+amplifier and RC low-pass filter provide signal conditioning
+before the signal is processed through the RA0 ADC input
+of the microcontroller.</p>
+<p>The microcontroller processes the pressure measurement and
+transmits the resulting data through UART1 using an 8-pin
+ribbon cable connector. The circuit also incorporates an LED,
+a pushbutton, jumpers, and additional connections for
+testing and future expansion.</p>
+<p>The manufactured PCB was successfully powered and
+functionally tested.</p>
+<h2 id="final-schematic">Final Schematic</h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://github.com/user-attachments/assets/0497d139-c314-4e0d-a9e7-9b561a600dd1" data-desc-position="bottom"><img width="2445" height="1680" alt="Electrical schematic of the pressure-sensing subsystem" src="https://github.com/user-attachments/assets/0497d139-c314-4e0d-a9e7-9b561a600dd1"></a></p>
+<p><strong>Figure 1:</strong> Final electrical schematic of the pressure-sensing
 subsystem.</p>
 <h2 id="resources">Resources</h2>
-<p>The complete electrical schematic is available below.</p>
+<p>The final electrical schematic and editable KiCad project
+are available below.</p>
 <p><a href="../EGR-304_Pressure-Sensor.pdf">Download Schematic PDF</a></p>
 <p><a href="../EGR_304_Schematic_First_Updated_Nov09.zip">Download KiCad Project ZIP</a></p>
 
