@@ -90,7 +90,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#examples" class="md-skip">
+        <a href="#component-selection-and-design-rationale" class="md-skip">
           Skip to content
         </a>
       
@@ -568,26 +568,20 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#examples" class="md-nav__link">
+  <a href="#component-selection-and-design-rationale" class="md-nav__link">
     <span class="md-ellipsis">
-      Examples
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#style-1" class="md-nav__link">
-    <span class="md-ellipsis">
-      Style 1
+      Component Selection and Design Rationale
     </span>
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Major Components
+    </span>
+  </a>
   
 </li>
       
@@ -603,6 +597,15 @@
         
           <li class="md-nav__item">
   <a href="#pin-selection-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pin Selection Rationale
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pin-selection-rationale_1" class="md-nav__link">
     <span class="md-ellipsis">
       Pin Selection Rationale
     </span>
@@ -890,26 +893,20 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#examples" class="md-nav__link">
+  <a href="#component-selection-and-design-rationale" class="md-nav__link">
     <span class="md-ellipsis">
-      Examples
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#style-1" class="md-nav__link">
-    <span class="md-ellipsis">
-      Style 1
+      Component Selection and Design Rationale
     </span>
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Major Components
+    </span>
+  </a>
   
 </li>
       
@@ -925,6 +922,15 @@
         
           <li class="md-nav__item">
   <a href="#pin-selection-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pin Selection Rationale
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pin-selection-rationale_1" class="md-nav__link">
     <span class="md-ellipsis">
       Pin Selection Rationale
     </span>
@@ -962,9 +968,7 @@
 
   <h1>Component Selection</h1>
 
-<h2 id="examples">Examples</h2>
-<h3 id="style-1">Style 1</h3>
-<p><em>Table 1: component selection</em></p>
+<h2 id="component-selection-and-design-rationale">Component Selection and Design Rationale</h2>
 <p><strong>Op-Amp</strong></p>
 <table>
 <thead>
@@ -997,7 +1001,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Rationale:</strong>  Available, low cost, and good input bias. It more than meets all of my requirements.</p>
+<p><strong>Rationale:</strong> The MCP6004-I/P was selected because of its low cost, low input bias current, through-hole package, and compatibility with the subsystem's 5 V power supply. The operational amplifier provides analog signal conditioning before the pressure measurement is processed by the microcontroller.</p>
 <p><strong>Voltage Regulator</strong></p>
 <table>
 <thead>
@@ -1030,7 +1034,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Rationale:</strong> The voltage regulator I chose is a bit more expensive, but it's footprint is more compatible with my PCB than the others, and the advantages the other voltage regulators have over this one are of negligible difference for the purpose of this project.</p>
+<p><strong>Rationale:</strong> The L7805ABV-DG was selected because of its through-hole package, regulated 5 V output, and sufficient current capacity. It provides a stable operating voltage for the pressure sensor, operational amplifier, and microcontroller while maintaining compatibility with the external 9 V power supply.</p>
 <p><strong>Pressure Sensor</strong></p>
 <table>
 <thead>
@@ -1063,8 +1067,8 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Rationale:</strong> It is the only affordable option that was available that was also in stock.</p>
-<p><strong>Power-Supply</strong></p>
+<p><strong>Rationale:</strong> The XGZP6878A15115KPA was selected because of its affordability, availability, compact package, and pressure measurement range of 15–115 kPa. This range covers the anticipated atmospheric pressure conditions of the team system. Although its accuracy is lower than originally desired, it provides a practical balance between cost and measurement capability.
+<strong>Power-Supply</strong></p>
 <table>
 <thead>
 <tr>
@@ -1096,10 +1100,53 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Rationale:</strong> The power supply I chose has a regulated 9V output, high current capacity, and compatibility with my voltage regulator. The 1A output will be useful if there are any future modifications to the design.</p>
+<p><strong>Rationale:</strong> The Pololu 1470 was selected because of its regulated 9 V output, 1 A current capacity, and compatibility with the L7805ABV-DG voltage regulator. Its current capacity exceeds the estimated subsystem requirements, allowing reliable operation and providing capacity for future modifications.</p>
+<h2 id="final-major-components">Final Major Components</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Manufacturer</th>
+<th>Part Number</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller</td>
+<td>Microchip</td>
+<td>PIC18F57Q43 Curiosity Nano</td>
+<td>Data acquisition, processing, and UART communication</td>
+</tr>
+<tr>
+<td>Pressure Sensor</td>
+<td>CFSensor</td>
+<td>XGZP6878A15115KPA</td>
+<td>Atmospheric pressure measurement</td>
+</tr>
+<tr>
+<td>Operational Amplifier</td>
+<td>Microchip</td>
+<td>MCP6004-I/P</td>
+<td>Analog signal conditioning</td>
+</tr>
+<tr>
+<td>Voltage Regulator</td>
+<td>STMicroelectronics</td>
+<td>L7805ABV-DG</td>
+<td>Regulated 5 V power supply</td>
+</tr>
+<tr>
+<td>External Power Supply</td>
+<td>Pololu</td>
+<td>1470</td>
+<td>Provides 9 V DC at up to 1 A</td>
+</tr>
+</tbody>
+</table>
 <h2 id="pin-table">Pin Table</h2>
-<p>The following table identifies the pin connections used by the
-PIC18F57Q43 Curiosity Nano in the pressure-sensing subsystem.</p>
+<p>The following table identifies the final pin assignments
+of the PIC18F57Q43 Curiosity Nano.</p>
 <table>
 <thead>
 <tr>
@@ -1111,38 +1158,92 @@ PIC18F57Q43 Curiosity Nano in the pressure-sensing subsystem.</p>
 </thead>
 <tbody>
 <tr>
-<td>RA0 (ANA0)</td>
-<td>Analog Input</td>
-<td>CFSensor XGZP6878A15115KPA</td>
-<td>Receives analog pressure measurements</td>
+<td>RA0</td>
+<td>ADC Input</td>
+<td>Signal Conditioning Circuit</td>
+<td>Receives conditioned analog pressure signal</td>
 </tr>
 <tr>
-<td>RC2 (UART1 TX)</td>
-<td>Serial Output</td>
-<td>Team Communication Connector</td>
+<td>RA1</td>
+<td>Spare Analog</td>
+<td>Ribbon Cable Pin 6</td>
+<td>Future expansion</td>
+</tr>
+<tr>
+<td>RA2</td>
+<td>Spare Analog</td>
+<td>Ribbon Cable Pin 7</td>
+<td>Future expansion</td>
+</tr>
+<tr>
+<td>RC2</td>
+<td>UART1 TX</td>
+<td>Ribbon Cable Pin 2</td>
 <td>Transmits pressure measurements</td>
 </tr>
 <tr>
-<td>RC3 (UART1 RX)</td>
-<td>Serial Input</td>
-<td>Team Communication Connector</td>
-<td>Receives communication from other subsystems</td>
+<td>RC3</td>
+<td>UART1 RX</td>
+<td>Ribbon Cable Pin 1</td>
+<td>Serial reception</td>
+</tr>
+<tr>
+<td>RD0</td>
+<td>GPIO Input</td>
+<td>Pushbutton</td>
+<td>Manual user input</td>
+</tr>
+<tr>
+<td>RD1</td>
+<td>Spare Digital</td>
+<td>Ribbon Cable Pin 3</td>
+<td>Future expansion</td>
+</tr>
+<tr>
+<td>RD2</td>
+<td>Spare Digital</td>
+<td>Ribbon Cable Pin 4</td>
+<td>Future expansion</td>
+</tr>
+<tr>
+<td>RD3</td>
+<td>Spare Digital</td>
+<td>Ribbon Cable Pin 5</td>
+<td>Future expansion</td>
+</tr>
+<tr>
+<td>RF5</td>
+<td>GPIO Output</td>
+<td>LED</td>
+<td>Visual status indication</td>
 </tr>
 <tr>
 <td>VTG</td>
 <td>Power Input</td>
-<td>L7805ABV-DG Voltage Regulator</td>
-<td>Receives regulated 5V</td>
+<td>L7805ABV-DG</td>
+<td>Regulated 5 V supply</td>
 </tr>
 <tr>
 <td>GND</td>
 <td>Ground</td>
 <td>Common Ground</td>
-<td>Provides ground reference</td>
+<td>Shared electrical reference</td>
 </tr>
 </tbody>
 </table>
 <h3 id="pin-selection-rationale">Pin Selection Rationale</h3>
+<p>RA0 was selected because it supports analog-to-digital
+conversion, allowing the microcontroller to process the
+conditioned analog pressure signal.</p>
+<p>RC2 and RC3 were selected for UART1 communication with
+the other team subsystems.</p>
+<p>RF5 provides digital output control of the LED, while
+RD0 provides a digital input for the pushbutton.</p>
+<p>Additional analog and digital connections were included
+to support future expansion and troubleshooting.</p>
+<p>The VTG and GND connections provide regulated power
+and a common electrical reference for the microcontroller.</p>
+<h3 id="pin-selection-rationale_1">Pin Selection Rationale</h3>
 <p>The RA0 pin was selected because it supports analog-to-digital
 conversion, allowing the PIC18F57Q43 to measure the analog voltage
 produced by the pressure sensor without requiring an external
