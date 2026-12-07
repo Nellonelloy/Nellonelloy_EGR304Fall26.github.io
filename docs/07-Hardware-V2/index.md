@@ -89,7 +89,8 @@ The following schematic illustrates the original
 hardware design and provides the basis for the
 proposed Hardware V2.0 improvements.
 
-PASTE FINAL SCHEMATIC IMAGE HERE
+<img width="2445" height="1680" alt="Electrical schematic of the pressure-sensing subsystem" src="https://github.com/user-attachments/assets/0497d139-c314-4e0d-a9e7-9b561a600dd1" />
+
 
 ## Conclusion
 
