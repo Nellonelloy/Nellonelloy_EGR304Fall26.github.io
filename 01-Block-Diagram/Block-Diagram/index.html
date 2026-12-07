@@ -26,7 +26,7 @@
 
     
       
-        <title>Individal Block Diagram - EGR 304 Brendan Laskowski's Data Sheet</title>
+        <title>Individual Block Diagram - EGR 304 Brendan Laskowski's Data Sheet</title>
       
     
     
@@ -125,7 +125,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Individal Block Diagram
+              Individual Block Diagram
             
           </span>
         </div>
@@ -491,7 +491,7 @@
           
   
   <span class="md-ellipsis">
-    Individal Block Diagram
+    Individual Block Diagram
   </span>
   
 
@@ -502,7 +502,7 @@
         
   
   <span class="md-ellipsis">
-    Individal Block Diagram
+    Individual Block Diagram
   </span>
   
 
@@ -531,9 +531,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#example-block-diagram" class="md-nav__link">
+  <a href="#final-individual-block-diagram" class="md-nav__link">
     <span class="md-ellipsis">
-      Example Block Diagram
+      Final Individual Block Diagram
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Product Requirements
     </span>
   </a>
   
@@ -878,9 +887,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#example-block-diagram" class="md-nav__link">
+  <a href="#final-individual-block-diagram" class="md-nav__link">
     <span class="md-ellipsis">
-      Example Block Diagram
+      Final Individual Block Diagram
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Product Requirements
     </span>
   </a>
   
@@ -918,17 +936,90 @@
   
 
 
-  <h1>Individal Block Diagram</h1>
+  <h1>Individual Block Diagram</h1>
 
 <h2 id="overview">Overview</h2>
-<p>This block diagram shows the main power, sensing, processing, and communication functions of the pressure-sensing PCB. The board receives 9 V power through a barrel jack, which is reduced to 5 V by a voltage regulator to provide power for the circuit. The pressure sensor produces an analog signal that is conditioned by an op amp before being sent to the PIC18F57Q43 microcontroller for processing. The microcontroller also controls an LED using a PWM-capable output to provide a visual indication of circuit operation.</p>
-<p>The PIC communicates with the rest of the team system through Connector 1 using UART transmit and receive signals. The connector also provides a common ground connection between boards. This allows the pressure measurement collected by this PCB to be transferred to the other subsystems in the team device.</p>
-<h2 id="example-block-diagram">Example Block Diagram</h2>
-<p>Showing an example of how to import a screenshot of the block diagram created outside of git and brought into a page.</p>
-<p>Indivial Block diagram <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://github.com/user-attachments/assets/c4e33fdc-eeb7-4371-8081-cd34f8b5ba04" data-desc-position="bottom"><img width="725" height="747" alt="image" src="https://github.com/user-attachments/assets/c4e33fdc-eeb7-4371-8081-cd34f8b5ba04"></a></p>
+<p>This block diagram illustrates the power distribution, pressure
+sensing, signal conditioning, processing, and communication
+functions of the final pressure-sensing PCB.</p>
+<p>The board receives 9 V DC power through a barrel jack.
+A 750 mA fuse provides overcurrent protection before the
+L7805ABV voltage regulator reduces the supply voltage to 5 V.
+The regulated voltage supplies the components within the
+5 V power domain indicated by the dotted boundary.</p>
+<p>The XGZP6878A15115KPA pressure sensor produces an analog
+voltage corresponding to atmospheric pressure. The signal
+is conditioned using an MCP6004 non-inverting operational
+amplifier and an RC low-pass filter before being transferred
+to the RA0 ADC input of the PIC18F57Q43 Curiosity Nano.</p>
+<p>The microcontroller processes the pressure measurement and
+transmits the resulting data to the team system through an
+8-pin ribbon cable connector using UART1. A pushbutton
+connected to RD0 and an LED connected to RF5 provide
+additional functionality for testing and troubleshooting
+the subsystem.</p>
+<h2 id="final-individual-block-diagram">Final Individual Block Diagram</h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://github.com/user-attachments/assets/1b5ee65e-2a5e-4224-a4b7-9e55a49bd581" data-desc-position="bottom"><img width="725" height="747" alt="image" src="https://github.com/user-attachments/assets/1b5ee65e-2a5e-4224-a4b7-9e55a49bd581"></a></p>
+<h2 id="product-requirements">Product Requirements</h2>
+<p>Each element of the block diagram contributes to meeting
+the team's product requirements.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Contribution to Product Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9 V Barrel Jack</td>
+<td>Provides an external power connection for independent subsystem operation.</td>
+</tr>
+<tr>
+<td>750 mA Fuse</td>
+<td>Provides overcurrent protection to improve electrical safety and reliability.</td>
+</tr>
+<tr>
+<td>L7805ABV Voltage Regulator</td>
+<td>Provides a stable 5 V supply for the subsystem components.</td>
+</tr>
+<tr>
+<td>XGZP6878A15115KPA Pressure Sensor</td>
+<td>Measures atmospheric pressure to provide the required environmental data to the team system.</td>
+</tr>
+<tr>
+<td>MCP6004 Operational Amplifier</td>
+<td>Conditions the analog pressure signal before microcontroller processing.</td>
+</tr>
+<tr>
+<td>RC Low-Pass Filter</td>
+<td>Reduces high-frequency noise in the analog pressure signal to improve measurement stability.</td>
+</tr>
+<tr>
+<td>PIC18F57Q43 Curiosity Nano</td>
+<td>Converts the analog sensor signal into digital data, calculates pressure, and communicates with the team system.</td>
+</tr>
+<tr>
+<td>Pushbutton</td>
+<td>Provides a manual input for testing microcontroller functionality.</td>
+</tr>
+<tr>
+<td>LED</td>
+<td>Provides visual feedback to assist with subsystem verification and troubleshooting.</td>
+</tr>
+<tr>
+<td>UART1</td>
+<td>Enables serial communication between the pressure-sensing subsystem and the team system.</td>
+</tr>
+<tr>
+<td>8-Pin Ribbon Cable Connector</td>
+<td>Provides a standardized electrical interface between team subsystems, including communication signals, spare connections, and common ground.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="resources">Resources</h2>
-<p>The complete block diagram is available below.</p>
-<p><a href="../Individual-Block-Diagram-Final.pdf">Download Schematic PDF</a></p>
+<p>The final block diagram and its source files are available below.</p>
+<p><a href="../Individual-Block-Diagram-Final.pdf">Download Block Diagram PDF</a></p>
 
 
 
