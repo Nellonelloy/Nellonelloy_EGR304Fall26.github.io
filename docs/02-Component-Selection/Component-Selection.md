@@ -2,13 +2,7 @@
 title: Component Selection
 ---
 
-## Examples
-
-### Style 1
-
-
-
-*Table 1: component selection*
+## Component Selection and Design Rationale
 
 **Op-Amp**
 
@@ -19,7 +13,7 @@ title: Component Selection
 |<img width="72" height="72" alt="image" src="https://github.com/user-attachments/assets/c3adcd19-5112-49c0-b658-1be537a325ad" /> <br>Option 3.<br> MCP6004-I/P Operational Amplifier<br>$0.60/each<br>[link to product](https://www.digikey.com/en/products/detail/microchip-technology/MCP6004-I-P/523060)                 | \* Very low cheap<br>\* very good current input bias<br>\* Good voltage supply minimum                                               | \* Bad voltage input offset<br>\* Bad current output (not very important for my application) |
 **Choice:** Option 3: the MCP6004-I/P Operational Amplifier
 
-**Rationale:**  Available, low cost, and good input bias. It more than meets all of my requirements.
+**Rationale:** The MCP6004-I/P was selected because of its low cost, low input bias current, through-hole package, and compatibility with the subsystem's 5 V power supply. The operational amplifier provides analog signal conditioning before the pressure measurement is processed by the microcontroller.
 
 **Voltage Regulator**
 
@@ -30,7 +24,7 @@ title: Component Selection
 |<img width="64" height="64" alt="image" src="https://github.com/user-attachments/assets/8d3177a0-d1fe-4be5-a39d-12a45ec5080a" /><br> Option 3.<br> AP7583AQ-50D4-13 Voltage Regulator<br>$1.01/each<br>[link to product](https://www.digikey.com/en/products/detail/diodes-incorporated/AP7583AQ-50D4-13/21823695)  | \* Cheap<br>\* 5V fixed ouput<br>\* Multiple control features | \* Not through hole<br>\* Four prong instead of three (very unimportant other than increasing mounting time)|
 **Choice:** Option 1: L7805ABV-DG Voltage Regulator
 
-**Rationale:** The voltage regulator I chose is a bit more expensive, but it's footprint is more compatible with my PCB than the others, and the advantages the other voltage regulators have over this one are of negligible difference for the purpose of this project.
+**Rationale:** The L7805ABV-DG was selected because of its through-hole package, regulated 5 V output, and sufficient current capacity. It provides a stable operating voltage for the pressure sensor, operational amplifier, and microcontroller while maintaining compatibility with the external 9 V power supply.
 
 **Pressure Sensor**
 
@@ -41,8 +35,7 @@ title: Component Selection
 |<img width="64" height="64" alt="image" src="https://github.com/user-attachments/assets/1fd17e77-2a73-47be-83c2-e4980184f7e4" /><br> Option 3.<br> WEC 13U0500PA0K pressure sensor<br>$195.18/each<br>[link to product](https://www.digikey.com/en/products/detail/wec/13U0500PA0K/27528758)  | \* Allows use of op-amp<br>\* 0.25% margin of error<br>\* Compatible with 5v power rail | \* Extremely expensive<br>\* Large metal package |
 **Choice:** Option 1:  CFSensor XGZP6878A15115KPA Pressure Sensor
 
-**Rationale:** It is the only affordable option that was available that was also in stock.
-
+**Rationale:** The XGZP6878A15115KPA was selected because of its affordability, availability, compact package, and pressure measurement range of 15–115 kPa. This range covers the anticipated atmospheric pressure conditions of the team system. Although its accuracy is lower than originally desired, it provides a practical balance between cost and measurement capability.
 **Power-Supply**
 
 | **Solution**                                                                                                                                                                                      | **Pros**                                                                                                                                    | **Cons**                                                                                            |
@@ -52,20 +45,55 @@ title: Component Selection
 |<img width="64" height="64" alt="image" src="https://github.com/user-attachments/assets/84596c49-bff1-4f00-bb8e-9d9df76e0d54" /><br>Option 3.<br>Jameco ReliaPro GPU410900500WD00 Power Supply<br>$13.24/each<br>[link to product](https://www.digikey.com/en/products/detail/jameco-electronics/GPU410900500WD00/25966178) | \* Linear design<br>\* Regulated 9V output<br>\*Multiple safety approvals | \* Expensive<br>\* Only accepts 120V AC input |
 **Choice:** Option 2:  Pololu 1470 Power Supply
 
-**Rationale:** The power supply I chose has a regulated 9V output, high current capacity, and compatibility with my voltage regulator. The 1A output will be useful if there are any future modifications to the design.
+**Rationale:** The Pololu 1470 was selected because of its regulated 9 V output, 1 A current capacity, and compatibility with the L7805ABV-DG voltage regulator. Its current capacity exceeds the estimated subsystem requirements, allowing reliable operation and providing capacity for future modifications.
+
+## Final Major Components
+
+| Component | Manufacturer | Part Number | Function |
+|---|---|---|---|
+| Microcontroller | Microchip | PIC18F57Q43 Curiosity Nano | Data acquisition, processing, and UART communication |
+| Pressure Sensor | CFSensor | XGZP6878A15115KPA | Atmospheric pressure measurement |
+| Operational Amplifier | Microchip | MCP6004-I/P | Analog signal conditioning |
+| Voltage Regulator | STMicroelectronics | L7805ABV-DG | Regulated 5 V power supply |
+| External Power Supply | Pololu | 1470 | Provides 9 V DC at up to 1 A |
 
 ## Pin Table
 
-The following table identifies the pin connections used by the
-PIC18F57Q43 Curiosity Nano in the pressure-sensing subsystem.
+The following table identifies the final pin assignments
+of the PIC18F57Q43 Curiosity Nano.
 
 | PIC Pin | Function | Connected Component | Purpose |
 |---|---|---|---|
-| RA0 (ANA0) | Analog Input | CFSensor XGZP6878A15115KPA | Receives analog pressure measurements |
-| RC2 (UART1 TX) | Serial Output | Team Communication Connector | Transmits pressure measurements |
-| RC3 (UART1 RX) | Serial Input | Team Communication Connector | Receives communication from other subsystems |
-| VTG | Power Input | L7805ABV-DG Voltage Regulator | Receives regulated 5V |
-| GND | Ground | Common Ground | Provides ground reference |
+| RA0 | ADC Input | Signal Conditioning Circuit | Receives conditioned analog pressure signal |
+| RA1 | Spare Analog | Ribbon Cable Pin 6 | Future expansion |
+| RA2 | Spare Analog | Ribbon Cable Pin 7 | Future expansion |
+| RC2 | UART1 TX | Ribbon Cable Pin 2 | Transmits pressure measurements |
+| RC3 | UART1 RX | Ribbon Cable Pin 1 | Serial reception |
+| RD0 | GPIO Input | Pushbutton | Manual user input |
+| RD1 | Spare Digital | Ribbon Cable Pin 3 | Future expansion |
+| RD2 | Spare Digital | Ribbon Cable Pin 4 | Future expansion |
+| RD3 | Spare Digital | Ribbon Cable Pin 5 | Future expansion |
+| RF5 | GPIO Output | LED | Visual status indication |
+| VTG | Power Input | L7805ABV-DG | Regulated 5 V supply |
+| GND | Ground | Common Ground | Shared electrical reference |
+
+### Pin Selection Rationale
+
+RA0 was selected because it supports analog-to-digital
+conversion, allowing the microcontroller to process the
+conditioned analog pressure signal.
+
+RC2 and RC3 were selected for UART1 communication with
+the other team subsystems.
+
+RF5 provides digital output control of the LED, while
+RD0 provides a digital input for the pushbutton.
+
+Additional analog and digital connections were included
+to support future expansion and troubleshooting.
+
+The VTG and GND connections provide regulated power
+and a common electrical reference for the microcontroller.
 
 ### Pin Selection Rationale
 
