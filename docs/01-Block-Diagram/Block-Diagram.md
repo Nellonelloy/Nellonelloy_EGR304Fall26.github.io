@@ -13,11 +13,11 @@ The PIC communicates with the rest of the team system through Connector 1 using 
 ## Example Block Diagram 
 Showing an example of how to import a screenshot of the block diagram created outside of git and brought into a page.
 
- Indivial Block diagram <img width="1645" height="1765" alt="image" src="https://github.com/user-attachments/assets/015689dc-d082-4801-a58f-406bfa72bff6" />
+ Indivial Block diagram <img width="725" height="747" alt="image" src="https://github.com/user-attachments/assets/c4e33fdc-eeb7-4371-8081-cd34f8b5ba04" />
 
 ## Resources
 
 The complete block diagram is available below.
 
-[Download Schematic PDF](Individual_Block_Diagtram.pdf)
+[Download Schematic PDF](Individual-Block-Diagram-Final.pdf)
 
