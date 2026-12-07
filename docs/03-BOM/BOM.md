@@ -19,6 +19,8 @@ manufacturers, suppliers, and costs to support accurate
 purchasing, PCB assembly, maintenance, and future
 hardware revisions.
 
+The quantities listed in the Bill of Materials include additional components purchased for assembly, testing, troubleshooting, and potential replacement. Therefore, the total cost represents the component purchasing cost of the project rather than the manufacturing cost of a single assembled PCB.
+
 ## Final Bill of Materials
 
 <img width="1796" height="731" alt="image" src="https://github.com/user-attachments/assets/b35720fa-69ed-42cf-a1ee-1e94453bbb8a" />
