@@ -21,7 +21,7 @@ hardware revisions.
 
 ## Final Bill of Materials
 
-<img width="2752" height="1575" alt="Final pressure sensor PCB Bill of Materials" src="https://github.com/user-attachments/assets/961c878f-1895-4119-a028-b5220e4af274" />
+<img width="965" height="660" alt="image" src="https://github.com/user-attachments/assets/6c7a3d97-cb6e-4993-83e8-ac72824b93b3" />
 
 **Figure 1:** Bill of Materials for the final
 pressure-sensing subsystem.
