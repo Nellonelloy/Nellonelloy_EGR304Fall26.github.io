@@ -58,3 +58,5 @@ the team's product requirements.
 The final block diagram and its source files are available below.
 
 [Download Block Diagram PDF](Individual-Block-Diagram-Final.pdf)
+
+[Download Block Diagram Source Files](Individual_Drawing.zip)
