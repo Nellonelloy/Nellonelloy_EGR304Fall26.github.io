@@ -4,8 +4,6 @@ title: Power Budget
 
 ## Overview
 
-## Overview
-
 The purpose of this power budget is to determine the electrical power requirements of my pressure-sensing subsystem and ensure that the selected voltage regulator and external power supply can safely operate all components.
 
 The subsystem uses a Pololu 1470 power supply to provide 9V DC to an L7805ABV-DG voltage regulator, which converts the voltage to 5V. This regulated 5V supply powers the PIC18F57Q43 Curiosity Nano, CFSensor XGZP6878A15115KPA pressure sensor, and MCP6004 operational amplifier.
@@ -51,21 +49,19 @@ Based on these calculations, the selected power components provide adequate curr
 
 ![Power Budget Section 3](budgetPg3.png)
 
-## Conclusions
+## Conclusion
 
 ## Conclusion
 
-The power budget indicates that the selected power supply and voltage regulator have sufficient current capacity to operate the pressure-sensing subsystem, including the PIC18F57Q43 microcontroller, CFSensor XGZP6878A15115KPA pressure sensor, and MCP6004 operational amplifier.
+The power budget indicates that the selected power supply and voltage regulator have sufficient estimated current capacity to operate the pressure-sensing subsystem.
 
-The estimated total current consumption is **25.685 mA**, with a total required current of **32.106 mA** after including the 25% safety margin.
+The estimated total current consumption of the major components is **25.685 mA**, with a total required current of **32.106 mA** after including the 25% safety margin.
 
-The L7805ABV-DG voltage regulator is rated to supply up to **1500 mA**, which exceeds the subsystem's estimated requirements.
+The L7805ABV-DG voltage regulator is rated to supply up to **1,500 mA**, subject to thermal operating conditions, which exceeds the estimated subsystem requirements.
 
-The Pololu 1470 power supply provides 9V at a maximum of 1000 mA. Including a provisional 8 mA allowance for regulator current consumption, the estimated input current requirement is **40.106 mA**. This leaves approximately **959.894 mA** of available current capacity.
+The Pololu 1470 power supply provides 9 V DC at a maximum of 1,000 mA. Including a provisional 8 mA allowance for regulator current consumption, the estimated input current requirement is **40.106 mA**. This represents approximately **4.01%** of the available power supply current capacity, leaving approximately **959.894 mA** of additional capacity.
 
-These calculations suggest that the selected components are suitable for the subsystem's power requirements. However, the maximum current consumption of the microcontroller, pressure sensor, and operational amplifier should be verified before the final design review. The voltage regulator's thermal performance should also be evaluated.
-
-
+The manufactured PCB was successfully powered and functionally tested, demonstrating that the selected power components were sufficient for the tested operating conditions. However, actual current consumption and regulator thermal performance have not been independently verified through direct measurement.
 ## Resources
 
 The completed power budget is available in the following formats:
