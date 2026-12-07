@@ -715,15 +715,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#overview_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      Overview
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#power-budget" class="md-nav__link">
     <span class="md-ellipsis">
       Power Budget
@@ -757,16 +748,16 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#conclusions" class="md-nav__link">
+  <a href="#conclusion" class="md-nav__link">
     <span class="md-ellipsis">
-      Conclusions
+      Conclusion
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#conclusion" class="md-nav__link">
+  <a href="#conclusion_1" class="md-nav__link">
     <span class="md-ellipsis">
       Conclusion
     </span>
@@ -929,15 +920,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#overview_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      Overview
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#power-budget" class="md-nav__link">
     <span class="md-ellipsis">
       Power Budget
@@ -971,16 +953,16 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#conclusions" class="md-nav__link">
+  <a href="#conclusion" class="md-nav__link">
     <span class="md-ellipsis">
-      Conclusions
+      Conclusion
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#conclusion" class="md-nav__link">
+  <a href="#conclusion_1" class="md-nav__link">
     <span class="md-ellipsis">
       Conclusion
     </span>
@@ -1023,7 +1005,6 @@
   <h1>Power Budget</h1>
 
 <h2 id="overview">Overview</h2>
-<h2 id="overview_1">Overview</h2>
 <p>The purpose of this power budget is to determine the electrical power requirements of my pressure-sensing subsystem and ensure that the selected voltage regulator and external power supply can safely operate all components.</p>
 <p>The subsystem uses a Pololu 1470 power supply to provide 9V DC to an L7805ABV-DG voltage regulator, which converts the voltage to 5V. This regulated 5V supply powers the PIC18F57Q43 Curiosity Nano, CFSensor XGZP6878A15115KPA pressure sensor, and MCP6004 operational amplifier.</p>
 <p>The MCP6004 provides analog signal conditioning, while an RC low-pass filter reduces high-frequency noise before the pressure measurement is processed by the microcontroller.</p>
@@ -1083,13 +1064,13 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../budgetPg1.png" data-desc-position="bottom"><img alt="Power Budget Section 1" src="../budgetPg1.png"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../budgetPg2.png" data-desc-position="bottom"><img alt="Power Budget Section 2" src="../budgetPg2.png"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../budgetPg3.png" data-desc-position="bottom"><img alt="Power Budget Section 3" src="../budgetPg3.png"></a></p>
-<h2 id="conclusions">Conclusions</h2>
 <h2 id="conclusion">Conclusion</h2>
-<p>The power budget indicates that the selected power supply and voltage regulator have sufficient current capacity to operate the pressure-sensing subsystem, including the PIC18F57Q43 microcontroller, CFSensor XGZP6878A15115KPA pressure sensor, and MCP6004 operational amplifier.</p>
-<p>The estimated total current consumption is <strong>25.685 mA</strong>, with a total required current of <strong>32.106 mA</strong> after including the 25% safety margin.</p>
-<p>The L7805ABV-DG voltage regulator is rated to supply up to <strong>1500 mA</strong>, which exceeds the subsystem's estimated requirements.</p>
-<p>The Pololu 1470 power supply provides 9V at a maximum of 1000 mA. Including a provisional 8 mA allowance for regulator current consumption, the estimated input current requirement is <strong>40.106 mA</strong>. This leaves approximately <strong>959.894 mA</strong> of available current capacity.</p>
-<p>These calculations suggest that the selected components are suitable for the subsystem's power requirements. However, the maximum current consumption of the microcontroller, pressure sensor, and operational amplifier should be verified before the final design review. The voltage regulator's thermal performance should also be evaluated.</p>
+<h2 id="conclusion_1">Conclusion</h2>
+<p>The power budget indicates that the selected power supply and voltage regulator have sufficient estimated current capacity to operate the pressure-sensing subsystem.</p>
+<p>The estimated total current consumption of the major components is <strong>25.685 mA</strong>, with a total required current of <strong>32.106 mA</strong> after including the 25% safety margin.</p>
+<p>The L7805ABV-DG voltage regulator is rated to supply up to <strong>1,500 mA</strong>, subject to thermal operating conditions, which exceeds the estimated subsystem requirements.</p>
+<p>The Pololu 1470 power supply provides 9 V DC at a maximum of 1,000 mA. Including a provisional 8 mA allowance for regulator current consumption, the estimated input current requirement is <strong>40.106 mA</strong>. This represents approximately <strong>4.01%</strong> of the available power supply current capacity, leaving approximately <strong>959.894 mA</strong> of additional capacity.</p>
+<p>The manufactured PCB was successfully powered and functionally tested, demonstrating that the selected power components were sufficient for the tested operating conditions. However, actual current consumption and regulator thermal performance have not been independently verified through direct measurement.</p>
 <h2 id="resources">Resources</h2>
 <p>The completed power budget is available in the following formats:</p>
 <ul>
