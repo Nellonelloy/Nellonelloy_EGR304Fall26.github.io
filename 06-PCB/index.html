@@ -834,6 +834,57 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#physical-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Physical PCB
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Physical PCB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unpopulated-pcb-front" class="md-nav__link">
+    <span class="md-ellipsis">
+      Unpopulated PCB - Front
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unpopulated-pcb-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      Unpopulated PCB - Back
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completed-pcb-front" class="md-nav__link">
+    <span class="md-ellipsis">
+      Completed PCB - Front
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completed-pcb-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      Completed PCB - Back
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pcb-manufacturing-and-verification" class="md-nav__link">
     <span class="md-ellipsis">
       PCB Manufacturing and Verification
@@ -873,6 +924,15 @@
         
       </ul>
     </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functional-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functional Verification
+    </span>
+  </a>
   
 </li>
         
@@ -924,7 +984,15 @@
 
 <h1 id="pcb-design">PCB Design</h1>
 <h2 id="pressure-sensor-pcb">Pressure Sensor PCB</h2>
-<p>This page documents my EGR 304 pressure sensor PCB design.</p>
+<p>This page documents the final PCB design, manufacturing,
+assembly, and verification of my EGR 304 pressure-sensing
+subsystem.</p>
+<p>The PCB incorporates voltage regulation, atmospheric
+pressure sensing, analog signal conditioning, microcontroller
+processing, and UART communication.</p>
+<p>The PCB was designed using KiCad, manufactured by JLCPCB,
+and subsequently assembled, soldered, and functionally
+tested.</p>
 <h2 id="pcb-layout">PCB Layout</h2>
 <h3 id="front-copper-layer">Front Copper Layer</h3>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="Screenshot%202026-11-10%20091611.png" data-desc-position="bottom"><img alt="Front PCB Layout" src="Screenshot%202026-11-10%20091611.png"></a></p>
@@ -932,12 +1000,31 @@
 <h3 id="back-copper-layer">Back Copper Layer</h3>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="PCB-Bottom.png" data-desc-position="bottom"><img alt="Back PCB Layout" src="PCB-Bottom.png"></a></p>
 <p><a href="PCB-Back.pdf">View Back PCB Layout (PDF)</a></p>
+<h2 id="physical-pcb">Physical PCB</h2>
+<h3 id="unpopulated-pcb-front">Unpopulated PCB - Front</h3>
+<p>The front of the manufactured PCB before component
+installation and soldering.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://github.com/user-attachments/assets/905882d4-547d-4cf2-b2f9-4e14ef16df9e" data-desc-position="bottom"><img width="570" height="580" alt="image" src="https://github.com/user-attachments/assets/905882d4-547d-4cf2-b2f9-4e14ef16df9e"></a></p>
+<h3 id="unpopulated-pcb-back">Unpopulated PCB - Back</h3>
+<p>The back of the manufactured PCB before component
+installation and soldering.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://github.com/user-attachments/assets/f4f14e7c-65f3-4f14-9214-3f2c19cfc485" data-desc-position="bottom"><img width="605" height="623" alt="image" src="https://github.com/user-attachments/assets/f4f14e7c-65f3-4f14-9214-3f2c19cfc485"></a></p>
+<h3 id="completed-pcb-front">Completed PCB - Front</h3>
+<p>The front of the finalized PCB after component
+installation, soldering, and functional testing.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://github.com/user-attachments/assets/f9bb0a30-5f7c-4f76-bade-29b988a5d71d" data-desc-position="bottom"><img width="464" height="474" alt="image" src="https://github.com/user-attachments/assets/f9bb0a30-5f7c-4f76-bade-29b988a5d71d"></a></p>
+<h3 id="completed-pcb-back">Completed PCB - Back</h3>
+<p>The back of the finalized PCB showing the soldered
+connections following assembly.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://github.com/user-attachments/assets/24b717b0-8874-4d4f-96c8-f61738e133d7" data-desc-position="bottom"><img width="564" height="576" alt="image" src="https://github.com/user-attachments/assets/24b717b0-8874-4d4f-96c8-f61738e133d7"></a></p>
+<p><a href="PCB-Pictures.pdf">Download Complete PCB Photographs (PDF)</a></p>
 <h2 id="pcb-manufacturing-and-verification">PCB Manufacturing and Verification</h2>
 <p>The following files contain the completed PCB design,
 manufacturing outputs, and verification documentation.</p>
 <h3 id="manufacturing-verification">Manufacturing Verification</h3>
 <h4 id="jlcpcb-design-for-manufacturing-dfm">JLCPCB Design for Manufacturing (DFM)</h4>
-<p>The following images document the PCB manufacturing verification performed using JLCPCB's DFM analysis tool.</p>
+<p>The following images document the PCB manufacturing
+verification performed using JLCPCB's DFM analysis tool.</p>
 <p><strong>PCB Overview</strong></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="JLCDFM-PCB.png" data-desc-position="bottom"><img alt="JLCPCB PCB Overview" src="JLCDFM-PCB.png"></a></p>
 <p><strong>DFM Analysis 1</strong></p>
@@ -946,9 +1033,19 @@ manufacturing outputs, and verification documentation.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="JLCDFM-DFM2.png" data-desc-position="bottom"><img alt="JLCPCB DFM Analysis 2" src="JLCDFM-DFM2.png"></a></p>
 <p><a href="DFM%20analysis%20report_JLCDFM_GERBER.zip.pdf">View Complete JLCPCB DFM Report (PDF)</a></p>
 <h4 id="kicad-design-rules-check-drc">KiCad Design Rules Check (DRC)</h4>
-<p>The following image shows the results of the KiCad Design Rules Checker.</p>
+<p>The following image shows the results of the KiCad
+Design Rules Checker.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="DRC-Analysis.png" data-desc-position="bottom"><img alt="KiCad DRC Results" src="DRC-Analysis.png"></a></p>
 <p><a href="DRC-Analysis.pdf">View KiCad DRC Report (PDF)</a></p>
+<h3 id="functional-verification">Functional Verification</h3>
+<p>The completed PCB was successfully powered and
+functionally tested. The subsystem demonstrated its
+ability to acquire pressure measurements, process
+analog sensor signals, and transmit digital pressure
+data using UART communication.</p>
+<p>The successful functional verification demonstrated
+that the manufactured PCB was capable of performing
+its intended subsystem functions.</p>
 <h3 id="manufacturing-files">Manufacturing Files</h3>
 <ul>
 <li><a href="Brendan-Team202.zip">Gerber and Drill Files</a></li>
