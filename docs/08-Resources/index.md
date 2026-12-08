@@ -9,7 +9,7 @@ project for the pressure-sensing subsystem, including
 ADC configuration, pressure calculations, UART
 communication, and MCC-generated supporting files.
 
-[Download Final MPLAB X Project](Pressure-Sensor-Firmware.X.zip)
+[Download Final MPLAB X Project](304-Pressure-Sensor.X.zip)
 
 ## Mechanical CAD Files
 
